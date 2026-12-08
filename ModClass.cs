@@ -106,6 +106,19 @@ namespace PortalGun
                         PortalSync.RaiseHostSettingsChanged();
                     }),
 
+                new TextPanel("Mobs Memory", 1200f, 60),
+
+                OnOff("Remember Moved Mobs", "Mobs sent to another room stay there until they die",
+                    () => GS.RememberMovedEnemies, on => GS.RememberMovedEnemies = on),
+
+                new TextPanel("The settings provided below do not work unless «Remember Moved Mobs» is enabled", 1200f, 30),
+
+                OnOff("Remove From Home Room", "A moved enemy no longer appears in its own room",
+                    () => GS.RememberRemoveFromHome, on => GS.RememberRemoveFromHome = on),
+
+                OnOff("Reset On Bench", "Resting on a bench sends moved enemies home",
+                    () => GS.RememberResetOnBench, on => GS.RememberResetOnBench = on),
+
                 new TextPanel("Place Portals", 1200f, 60),
 
                 OnOff("On dangerous surfaces", "Allow portals to be placed on surfaces that deal damage",

@@ -34,6 +34,8 @@ namespace PortalGun.Travel
             public float Along;
             public Vector2 Size;
             public Vector2 Offset;
+            public EnemyMemory.Home Home;
+            public bool Boss;
         }
 
         private sealed class BossDefeat
@@ -83,6 +85,9 @@ namespace PortalGun.Travel
                 return false;
 
             GameObject original = enemy.gameObject;
+            bool remembered = EnemyMemory.Forget(enemy, out EnemyMemory.Home home);
+            if (!remembered)
+                home = EnemyMemory.HomeOf(original);
 
             var newTraveler = new Traveler
             {
@@ -95,9 +100,11 @@ namespace PortalGun.Travel
             };
 
             bool boss = EnemyTeleporter.IsBoss(enemy);
+            newTraveler.Home = home;
+            newTraveler.Boss = boss;
             original.SetActive(false);
 
-            if (boss)
+            if (boss && !remembered)
             {
                 newTraveler.Enemy = Object.Instantiate(original);
                 newTraveler.Enemy.name = original.name;
@@ -212,6 +219,7 @@ namespace PortalGun.Travel
 
             EnemyTeleporter.FlipIfReversed(go.transform, traveler.Velocity, velocity);
             EnemyTeleporter.MarkArrived(go.GetComponent<HealthManager>(), exit);
+            EnemyMemory.Remember(go, traveler.Home, traveler.Boss);
 
             exit.Burst();
             SoundManager.PlayRandom("portal_exit", 0.1f);

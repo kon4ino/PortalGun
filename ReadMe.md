@@ -1,60 +1,62 @@
 # PortalGun
 
-A portal gun for Hollow Knight. Shoot a blue and an orange portal onto any wall, floor or ceiling and travel between them, keeping your momentum.
+Portal gun for Hollow Knight. Put a blue and an orange portal on any wall, floor or ceiling and go through them. You keep your speed.
 
 ## Features
 
-- **Two linked portals.** The portal gun replaces the nail attack. Each shot places the current portal color on the surface it hits.
-- **Momentum.** You exit with the speed you entered with, turned to match the exit portal. Fall into a floor portal from high up and get flung out of a wall.
-- **Abilities work through portals.** Crystal Heart carries on through wall portals, and Desolate Dive keeps going unless you come out of a floor portal. Exiting a floor portal stops either one cleanly and pops you upward.
-- **Cross-room portals.** Optionally, portals stay where you left them when you change rooms. Walking into a portal whose pair is in another room takes you there.
-- **Enemies use portals too.** Any enemy that touches a portal is teleported, including large and wall-crawling ones. Enemies sent to another room wait until you load that room.
-- **Arenas and bosses.** An enemy that leaves an arena through a portal counts as killed, so arena gates still open. A boss that leaves its arena is defeated a few seconds later, and its death is hidden.
-- **Projectiles.** Vengeful Spirit, Shade Soul, Flukenest flukes, Grubberfly's Elegy beams and enemy projectiles pass through portals and keep their direction. Spells can fly straight up or down out of floor and ceiling portals.
-- **Sound and visuals.** Animated portals, ambient hum and particles when something passes through.
-- **Multiplayer.** Works with HKMP through the **PortalGun.HKMP** addon. See [Multiplayer](#multiplayer) below.
+- The gun replaces your nail attack. Each shot puts the current color on the surface you hit.
+- You come out as fast as you went in, turned to face out of the exit portal. Drop into a floor portal from high up and you'll get launched out of a wall.
+- Crystal Heart keeps going through wall portals. Desolate Dive keeps going too, unless you come out of a floor portal, which stops it and bounces you up.
+- With Cross-Scene Portals on, portals stay where you left them when you change rooms, and a pair can connect two different rooms.
+- Enemies go through portals, big ones and wall crawlers included. If you send one to another room, it shows up when you get there and stays there until it dies, with the health it had.
+- An enemy that leaves an arena through a portal counts as killed, so the gates still open. A boss that leaves its arena dies offscreen a few seconds later.
+- Vengeful Spirit, Shade Soul, flukes, Elegy beams and enemy projectiles go through portals too.
+- Multiplayer through the PortalGun.HKMP addon, see below.
 
 ## Controls
 
 | Action | Default key |
 |---|---|
-| Fire the portal gun | Attack |
-| Swap between nail and portal gun | `R` |
-| Swap portal color | `D` |
-| Toggle portal immunity (you stop entering portals) | `H` |
+| Fire | Attack |
+| Switch between nail and gun | `R` |
+| Switch portal color | `D` |
+| Portal immunity (stop going into portals) | `H` |
 
-While the gun is out, nail arts and the Dream Nail are disabled. Swap back to the nail to use them. All keys can be rebound in the mod menu.
+Nail arts and the Dream Nail don't work while the gun is out. Keys can be changed in the mod menu.
 
 ## Settings
 
-| Setting | Default | Description |
+| Setting | Default | What it does |
 |---|---|---|
-| Sound Volume | 50 | Volume of the gun and portal sounds |
-| Cross-Scene Portals | Off | Portals persist across rooms and can link two different rooms |
-| Instant Teleport | On | Skip the screen fade when teleporting to another room |
-| Boss Teleport | On | Whether bosses can be teleported |
-| Beam Teleports Mobs | Off | An enemy hit by the beam is sent straight to the other portal |
-| On dangerous surfaces | Off | Allow portals on surfaces that deal damage (spikes, acid and so on) |
-| Private Portals | Off | HKMP only, set by the host: players can only enter their own portals |
+| Sound Volume | 50 | Gun and portal volume |
+| Cross-Scene Portals | Off | Portals stay when you change rooms and can link two rooms |
+| Instant Teleport | On | No screen fade when a portal takes you to another room |
+| Boss Teleport | On | Bosses can go through portals |
+| Beam Teleports Mobs | Off | An enemy hit by the gun's beam is sent straight to the other portal |
+| Remember Moved Enemies | On | Enemies you send to another room stay there until they die. Bosses too, if Boss Teleport is on |
+| Remove From Home Room | Off | A moved enemy no longer shows up in the room it came from. Needs Remember Moved Enemies |
+| Reset On Bench | Off | Sitting on a bench sends all moved enemies back home. Needs Remember Moved Enemies |
+| On dangerous surfaces | Off | Lets you put portals on spikes, acid and other things that hurt |
+| Private Portals | Off | HKMP, host only: players can only use their own portals |
 
 ## Multiplayer
 
-Install the **PortalGun.HKMP** addon to play PortalGun with HKMP. Every player needs PortalGun, HKMP and the addon, all of the same version.
+Install PortalGun.HKMP to play with HKMP. Everyone needs PortalGun, HKMP and the addon, same versions.
 
-- Every player sees the other players' portals in the room they are in.
-- Every player gets their own pair of portal colors.
-- Anyone can walk through anyone's portals. Enemies and projectiles use every portal too.
-- With **Private Portals** turned on by the host, players can only enter their own portals. Enemies and projectiles still use every portal.
-- Players who join later see the portals that are already placed.
+You see other players' portals, and everyone gets their own colors. Anyone can use anyone's portals, unless the host turns on Private Portals. Enemies and projectiles use all portals either way. People who join late see the portals that are already there.
 
-The server has to be hosted from inside the game. The standalone HKMP server is not supported.
+Host from inside the game. The standalone HKMP server doesn't work with it.
 
-## Known limitations
+## Known issues
 
-- Projectiles do not travel through a portal whose pair is in another room.
-- A spell fired point-blank into a portal may hit the wall before it can be teleported.
-- A boss teleported to another room may stand idle there, since it no longer has its arena.
-- In multiplayer, a pair whose second portal is in another room only works for the player who placed it.
+- Projectiles don't go through a portal if its pair is in another room.
+- A spell fired into a portal at point-blank range can hit the wall first.
+- A boss sent to another room often just stands there, because it's lost its arena.
+- Remembered enemies reset their behaviour when you come back, and they're all forgotten when you quit to the menu.
+- Remove From Home Room doesn't catch enemies the game spawns later, like arena waves.
+- A remembered boss drops no Geo when you kill it again.
+- In multiplayer, enemy memory isn't shared. Only the player who moved an enemy sees it remembered.
+- In multiplayer, a pair split across two rooms only works for the player who placed it.
 
 ## Credits
 

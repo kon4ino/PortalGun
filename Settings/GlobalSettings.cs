@@ -11,6 +11,9 @@ namespace PortalGun.Settings
         public bool InstantTeleport = true;
         public bool BossTeleport = true;
         public bool BeamTeleportsMobs = false;
+        public bool RememberMovedEnemies = true;
+        public bool RememberRemoveFromHome = false;
+        public bool RememberResetOnBench = false;
         public bool PrivatePortals = false;
         public bool PlacePortalsOnDangerousSurfaces = false;
         public float MaxAimDistance = 30f;

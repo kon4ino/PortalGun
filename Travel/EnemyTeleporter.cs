@@ -67,20 +67,36 @@ namespace PortalGun.Travel
         {
             instance = this;
             USceneManager.activeSceneChanged += OnSceneChanged;
+            Modding.ModHooks.SetPlayerBoolHook += OnSetPlayerBool;
         }
 
         private void OnDestroy()
         {
             USceneManager.activeSceneChanged -= OnSceneChanged;
+            Modding.ModHooks.SetPlayerBoolHook -= OnSetPlayerBool;
             EnemyTransit.Clear();
+            EnemyMemory.Clear();
             if (instance == this)
                 instance = null;
         }
 
         private static void OnSceneChanged(UnityEngine.SceneManagement.Scene from, UnityEngine.SceneManagement.Scene to)
         {
+            EnemyMemory.OnSceneChanged();
+
             if (to.name == "Menu_Title")
+            {
                 EnemyTransit.Clear();
+                EnemyMemory.Clear();
+            }
+        }
+
+        private static bool OnSetPlayerBool(string name, bool value)
+        {
+            bool sitsOnBench = name == "atBench" && value;
+            if (sitsOnBench && PortalGunMod.GS.RememberMovedEnemies && PortalGunMod.GS.RememberResetOnBench)
+                EnemyMemory.Clear();
+            return value;
         }
 
         private void LateUpdate() => EnemyTransit.LateTick();
@@ -105,6 +121,7 @@ namespace PortalGun.Travel
                 scene = current;
             }
 
+            EnemyMemory.Tick();
             EnemyTransit.Tick();
 
             List<string> owners = PortalManager.OwnersInRoom();

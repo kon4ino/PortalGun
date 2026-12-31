@@ -83,6 +83,16 @@ namespace PortalGun
                     wholeNumbers: true
                 ),
 
+                new CustomSlider
+                (
+                    name: "Beam Distance",
+                    storeValue: value => GS.MaxAimDistance = value,
+                    loadValue: () => GS.MaxAimDistance,
+                    minValue: 0,
+                    maxValue: 999,
+                    wholeNumbers: true
+                ),
+
                 new KeyBind(name: "Swap Nail/PortalGun Key", playerAction: GS.keybinds.SwapNail),
                 new KeyBind(name: "Swap Portals Key", playerAction: GS.keybinds.SwapPortal),
                 new KeyBind(name: "Portal Immunity Key", playerAction: GS.keybinds.PortalImmunity),
@@ -123,6 +133,15 @@ namespace PortalGun
 
                 OnOff("On dangerous surfaces", "Allow portals to be placed on surfaces that deal damage",
                     () => GS.PlacePortalsOnDangerousSurfaces, on => GS.PlacePortalsOnDangerousSurfaces = on),
+
+                new TextPanel("", 1200f, 60),
+
+                new MenuButton("Reset To Defaults", "Return every setting and key to its default value", _ =>
+                {
+                    GS.ResetToDefaults();
+                    PortalSync.RaiseHostSettingsChanged();
+                    menu.Update();
+                }),
             });
 
             return menu.GetMenuScreen(modListMenu);

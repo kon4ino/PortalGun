@@ -13,6 +13,13 @@ Portal gun for Hollow Knight. Put a blue and an orange portal on any wall, floor
 - Vengeful Spirit, Shade Soul, flukes, Elegy beams and enemy projectiles go through portals too.
 - Multiplayer through the PortalGun.HKMP addon, see below.
 
+## Requirements
+
+- Hollow Knight Modding API
+- Satchel
+
+Both can be installed through Lumafly.
+
 ## Controls
 
 | Action | Default key |
@@ -29,21 +36,24 @@ Nail arts and the Dream Nail don't work while the gun is out. Keys can be change
 | Setting | Default | What it does |
 |---|---|---|
 | Sound Volume | 50 | Gun and portal volume |
-| Cross-Scene Portals | Off | Portals stay when you change rooms and can link two rooms |
+| Beam Distance | 50 | How far the gun's beam reaches, from 0 to 999 |
+| Cross-Scene Portals | On | Portals stay when you change rooms and can link two rooms |
 | Instant Teleport | On | No screen fade when a portal takes you to another room |
 | Boss Teleport | On | Bosses can go through portals |
 | Beam Teleports Mobs | Off | An enemy hit by the gun's beam is sent straight to the other portal |
-| Remember Moved Enemies | On | Enemies you send to another room stay there until they die. Bosses too, if Boss Teleport is on |
-| Remove From Home Room | Off | A moved enemy no longer shows up in the room it came from. Needs Remember Moved Enemies |
-| Reset On Bench | Off | Sitting on a bench sends all moved enemies back home. Needs Remember Moved Enemies |
+| Remember Moved Mobs | On | Enemies you send to another room stay there until they die. Bosses too, if Boss Teleport is on |
+| Remove From Home Room | Off | A moved enemy no longer shows up in the room it came from. Needs Remember Moved Mobs |
+| Reset On Bench | Off | Sitting on a bench sends all moved enemies back home. Needs Remember Moved Mobs |
 | On dangerous surfaces | Off | Lets you put portals on spikes, acid and other things that hurt |
 | Private Portals | Off | HKMP, host only: players can only use their own portals |
+
+**Reset To Defaults** at the bottom of the menu puts every setting and key back to its default.
 
 ## Multiplayer
 
 Install PortalGun.HKMP to play with HKMP. Everyone needs PortalGun, HKMP and the addon, same versions.
 
-You see other players' portals, and everyone gets their own colors. Anyone can use anyone's portals, unless the host turns on Private Portals. Enemies and projectiles use all portals either way. People who join late see the portals that are already there.
+You see other players' portals and guns, and everyone gets their own colors. Anyone can use anyone's portals, unless the host turns on Private Portals. Enemies and projectiles use all portals either way. People who join late see the portals that are already there.
 
 Host from inside the game. The standalone HKMP server doesn't work with it.
 
